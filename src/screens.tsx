@@ -254,7 +254,7 @@ function Result({ tx }: { tx: Tx }) {
   return (
     <Shell bare>
       <div className="result pad">
-        <span className={`ring ${ok ? 'ok' : 'wait'}`}><Icon n={ok ? 'check' : 'clock'} s={34} /></span>
+        {ok ? <img className="result-char" src={`${import.meta.env.BASE_URL}characters/bima-done.webp`} alt="" width={182} height={520} /> : <img className="result-char" src={`${import.meta.env.BASE_URL}characters/sari-wait.webp`} alt="" width={202} height={520} />}
         <h1 className="h-md">{ok ? `${tx.kind} berhasil` : 'Order diterima, sedang diproses'}</h1>
         <p className="muted">{tx.kind} {qtyLabel(a, tx.qty!)} {a.name} · {rp(tx.amount)}</p>
         {!ok && <div className="callout warn"><Icon n="clock" s={16} /><span>{tx.kind === 'Beli' ? 'Reksa dana dihitung dengan NAB hari ini setelah pukul 13.00. Unit masuk portofolio besok (T+1).' : 'Dana masuk saldo setelah NAB dihitung.'}</span></div>}
