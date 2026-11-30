@@ -361,3 +361,5 @@ section.pad + section.pad, .cash + section.pad { margin-top: 18px; }
 .result p { text-wrap: balance; }
 
 .result-char { height: 170px; width: auto; margin: 0 auto; animation: pop .5s var(--m-enter); }
+.stage-char { width: 115px; }
+.onb-art img { height: 286px; margin-top: 14px; }

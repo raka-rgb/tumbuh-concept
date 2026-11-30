@@ -21,7 +21,7 @@ export function Shell({ tab, children, bare }: { tab?: string; children: ReactNo
         <ul className="tips"><li>Beli Bitcoin. Risikonya di atas profil Moderat, jadi ada dua konfirmasi.</li><li>Beli reksa dana. Statusnya Diproses sampai NAB dihitung; selesaikan dari Profil.</li><li>Buat auto-invest dan lihat rentang hasilnya.</li></ul>
         <button className="theme-btn" onClick={() => act({ type: 'THEME' })}><Icon n={db.theme === 'light' ? 'moon' : 'sun'} s={16} />{db.theme === 'light' ? 'Mode gelap' : 'Mode terang'}</button>
         <p className="tiny">Semua nama, ticker dan harga adalah data contoh · {NOW.label}</p>
-        <img className="stage-char" src={`${import.meta.env.BASE_URL}characters/bima-save.webp`} alt="" width={423} height={900} />
+        <img className="stage-char" src={`${import.meta.env.BASE_URL}characters/bima-save.webp`} alt="" width={249} height={691} />
       </aside>
       <div className="phone">
         <div className="phone-bar"><span>10:15</span><span className="phone-notch" /><span>5G ▮</span></div>
@@ -54,7 +54,7 @@ export function Onboarding() {
     <Shell bare>
       <div className="onb">
         {step === 0 && <>
-          <div className="onb-art"><img src={`${import.meta.env.BASE_URL}characters/sari-grow.webp`} alt="" width={499} height={900} /></div>
+          <div className="onb-art"><img src={`${import.meta.env.BASE_URL}characters/sari-grow.webp`} alt="" width={350} height={685} /></div>
           <h1 className="hero-h">Tumbuh <span className="nw">pelan-pelan,</span> <span>paham setiap langkah.</span></h1>
           <p className="muted">Saham, kripto, emas dan reksa dana dalam satu portofolio. Biaya dan risiko selalu terlihat sebelum kamu menekan beli.</p>
           <label className="field">Nama panggilan<input value={name} onChange={(e) => setName(e.target.value)} /></label>
@@ -131,7 +131,7 @@ export function Home() {
       </section>}
       <section className="pad"><a className="sari-card" href="#/auto">
         <span className="sari-copy"><b>{db.plans.filter((p) => p.active).length} auto-invest berjalan</b><span>{next ? `Berikutnya ${asset(next.assetId).name}, ${fmtDate(next.next)}.` : 'Belum ada rencana aktif.'} Rutin dan kecil, tanpa menebak waktu beli.</span><em>Atur rencana <Icon n="right" s={14} /></em></span>
-        <img src={SARI} alt="" width={499} height={900} />
+        <img src={SARI} alt="" width={350} height={685} />
       </a></section>
     </Shell>
   );
@@ -274,7 +274,7 @@ export function AutoInvest() {
     <Shell tab="auto">
       <Top title="Auto-invest" right={<button className="icon-btn" aria-label="Tambah rencana" onClick={() => setAdding(true)}><Icon n="plus" /></button>} />
       <div className="pad stack">
-        <div className="auto-hero"><img src={`${import.meta.env.BASE_URL}characters/bima-save.webp`} alt="" width={423} height={900} /><span><b>{rpc(monthly)} per bulan</b> otomatis diinvestasikan. Rutin dan kecil biasanya lebih tenang daripada menebak waktu terbaik.</span></div>
+        <div className="auto-hero"><img src={`${import.meta.env.BASE_URL}characters/bima-save.webp`} alt="" width={249} height={691} /><span><b>{rpc(monthly)} per bulan</b> otomatis diinvestasikan. Rutin dan kecil biasanya lebih tenang daripada menebak waktu terbaik.</span></div>
         {db.plans.length === 0 && <div className="empty"><Icon n="repeat" s={28} /><b>Belum ada rencana</b><p className="small muted">Mulai dari Rp 100.000 per bulan ke reksa dana pasar uang.</p><button className="cta sm" onClick={() => setAdding(true)}>Buat rencana</button></div>}
         <ul className="plans">{db.plans.map((p) => { const a = asset(p.assetId); return (
           <li key={p.id} className={p.active ? '' : 'paused'}><AssetMark a={a} s={36} /><span className="grow"><b>{a.name}</b><span className="small muted">{rp(p.amount)} · {p.every === 'Bulanan' ? `tiap tanggal ${p.day}` : 'tiap Senin'}</span><span className="tiny muted">{p.active ? `Berikutnya ${fmtDate(p.next)}` : 'Dijeda'}</span></span>
