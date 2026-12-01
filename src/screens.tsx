@@ -21,7 +21,7 @@ export function Shell({ tab, children, bare }: { tab?: string; children: ReactNo
         <ul className="tips"><li>Beli Bitcoin. Risikonya di atas profil Moderat, jadi ada dua konfirmasi.</li><li>Beli reksa dana. Statusnya Diproses sampai NAB dihitung; selesaikan dari Profil.</li><li>Buat auto-invest dan lihat rentang hasilnya.</li></ul>
         <button className="theme-btn" onClick={() => act({ type: 'THEME' })}><Icon n={db.theme === 'light' ? 'moon' : 'sun'} s={16} />{db.theme === 'light' ? 'Mode gelap' : 'Mode terang'}</button>
         <p className="tiny">Semua nama, ticker dan harga adalah data contoh · {NOW.label}</p>
-        <img className="stage-char" src={`${import.meta.env.BASE_URL}characters/bima-save.webp`} alt="" width={249} height={691} />
+        <img className="stage-char stage-char--pose" src={`${import.meta.env.BASE_URL}characters/new-pose.webp`} alt="" width={433} height={724} />
       </aside>
       <div className="phone">
         <div className="phone-bar"><span>10:15</span><span className="phone-notch" /><span>5G ▮</span></div>
