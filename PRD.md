@@ -40,7 +40,7 @@ Status: ✅ built and live.
 | F03 | Explore | Assets per class, watchlist | Must | ✅ |
 | F04 | Asset detail | Scrubbable chart, summary, risk label | Must | ✅ |
 | F05 | Order with fee bill | Buy/sell (sell as outline); fee bill before confirm; formatted inputs | Must | ✅ |
-| F06 | Crypto confirmations | Two confirmations unlock the buy button | Must | ✅ |
+| F06 | Risk confirmations | Each risk on a buy order needs its own tick before the buy button unlocks: crypto (past drawdown), above the risk profile, and a large order (over 25% of portfolio plus cash). Crypto above a Moderat profile therefore needs two | Must | ✅ |
 | F07 | Balance top-up | A large amount shows the top-up path | Should | ✅ |
 | F08 | Pending and history | Fund orders *Diproses* until NAV (simulated); history filters *Berhasil / Diproses / Gagal* | Must | ✅ |
 | F09 | Auto-invest | Create a plan; 5-year projection range changes with the asset | Must | ✅ |
