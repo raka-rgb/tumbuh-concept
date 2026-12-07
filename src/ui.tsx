@@ -27,10 +27,10 @@ export const AssetMark = ({ a, s = 40 }: { a: Asset; s?: number }) => (
   <span className="mark" style={{ width: s, height: s, '--c': CLS_COLOR[a.cls], fontSize: s * (a.symbol.length > 3 && a.cls !== 'Reksa dana' ? 0.28 : 0.34) } as CSSProperties} aria-hidden="true">{a.cls === 'Emas' ? 'Au' : a.symbol.slice(0, a.cls === 'Reksa dana' ? 2 : 4)}</span>
 );
 
-export const RiskMeter = ({ r, compact }: { r: Risk; compact?: boolean }) => (
+export const RiskMeter = ({ r, compact, over }: { r: Risk; compact?: boolean; over?: boolean }) => (
   <span className={`risk ${compact ? 'compact' : ''}`} title={`Risiko ${RISK_LABEL[r]}`}>
     <span className="risk-bars" aria-hidden="true">{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= r ? `on r${r}` : ''} />)}</span>
-    {!compact && <span>Risiko {RISK_LABEL[r].toLowerCase()}</span>}<span className="sr-only">Risiko {r} dari 5</span>
+    {!compact && <span>Risiko {RISK_LABEL[r].toLowerCase()}</span>}{over && <span className="risk-over">Di atas profilmu</span>}<span className="sr-only">Risiko {r} dari 5</span>
   </span>
 );
 

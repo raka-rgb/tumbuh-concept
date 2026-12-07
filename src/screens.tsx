@@ -154,7 +154,7 @@ export function Explore({ query }: { query: URLSearchParams }) {
       </div>
       {all.length === 0 ? <div className="empty"><Icon n="star" s={28} /><b>{cls === 'Watchlist' && !q ? 'Watchlist kosong' : 'Tidak ditemukan'}</b><p className="small muted">{cls === 'Watchlist' && !q ? 'Ketuk bintang di halaman aset untuk memantaunya di sini.' : 'Coba kode seperti BTRA atau RDPU.'}</p></div> : (
         <ul className="asset-list pad">{all.map((a) => { const ch = change(a, '1T'); return (
-          <li key={a.id}><a href={`#/asset/${a.id}`}><AssetMark a={a} /><span className="grow"><b>{a.cls === 'Saham' || a.cls === 'Kripto' ? a.symbol : a.name}</b><span className="small muted">{a.cls === 'Saham' || a.cls === 'Kripto' ? a.name : a.cls}</span><RiskMeter r={a.risk} compact /></span>
+          <li key={a.id}><a href={`#/asset/${a.id}`}><AssetMark a={a} /><span className="grow"><b>{a.cls === 'Saham' || a.cls === 'Kripto' ? a.symbol : a.name}</b><span className="small muted">{a.cls === 'Saham' || a.cls === 'Kripto' ? a.name : a.cls}</span><RiskMeter r={a.risk} compact over={!fitsProfile(db.profile, a)} /></span>
             <Spark data={history(a, '1T')} /><span className="r"><b className="num">{priceLabel(a).replace('NAB ', '')}</b><Delta v={ch} /><span className="tiny muted">1 tahun</span></span></a></li>); })}</ul>)}
     </Shell>
   );

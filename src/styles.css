@@ -365,3 +365,6 @@ section.pad + section.pad, .cash + section.pad { margin-top: 18px; }
 .onb-art img { height: 286px; margin-top: 14px; }
 
 .stage-char--pose { width: 168px; margin-top: 8px; }
+
+/* PRD F01: in Explore, assets above the user's risk profile carry a quiet tag next to their risk bars. */
+.risk-over { color: var(--warn); font-weight: 600; white-space: nowrap; }
