@@ -21,6 +21,21 @@ Beginner investors in Indonesia often run one app for stocks, another for crypto
 4. **Auto-invest is the beginner's path.** Plans run weekly or monthly. The five-year projection shows a range whose low case can end below what was paid in, so it never sells a dream.
 5. **Honest states.** Fund orders stay *Diproses* until the next NAV, and failed orders say why and that no money was taken. History filters by *Berhasil*, *Diproses* and *Gagal*.
 
+## Key decisions and trade-offs
+
+| Decision | What I chose not to do, and why | Trade-off I accepted |
+| --- | --- | --- |
+| One confirmation per risk, each written for that risk | A single "I understand the risks" box is faster, but people tick it without reading | Up to three ticks on a risky order; whether that trains box-ticking is an open question |
+| Assets above the profile are tagged, not hidden | Hiding them is safer on paper, but it is paternalistic and pushes people to other apps | A beginner can still buy a risk-5 asset, after the confirmations |
+| The fee bill is part of the order screen | A fee summary on a separate confirm screen is common, but it arrives after the decision is made | The order screen is longer, so its action sits in a sticky bar |
+| Auto-invest projection as a range with a possible loss | A single "expected" line is easier to read and more persuasive, which is the problem | The range can discourage someone starting with Rp 100.000 a month |
+| Lime only for the one action and the best tile | Lime for gains would look exciting, but green for gains is the convention and lime would compete with the action | Gains use a plain green, so the screen feels calmer and less like a trading game |
+| Dark olive theme by default | A white fintech default reads as generic, and the reference apps I worked from are dark | A light theme had to be kept in parity |
+
+## Analysis and business rules
+
+The [analysis pack](docs/analysis.md) has the stakeholders, the as-is and to-be order process, the transaction and plan lifecycles, the data model, ten business rules, user stories with acceptance criteria, a traceability matrix, and the assumptions to validate, including licensing. Every business rule is an automated test (`npm test`). Writing them as tests showed three rules that were only guarded by a disabled button; they are now enforced where the order is recorded.
+
 ## Try it
 
 | Flow | Try this |
@@ -67,6 +82,8 @@ src/
 ```
 
 Fees, risk checks and projections live in `logic.ts`, and every screen reads them from there, so the fee on the order screen is the fee in history.
+
+The business rules are covered by `src/rules.test.ts` (Vitest). Run them with `npm test`.
 
 ## Run it
 

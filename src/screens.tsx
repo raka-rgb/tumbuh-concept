@@ -242,7 +242,7 @@ export function Order({ id, side }: { id: string; side: 'Beli' | 'Jual' }) {
           <label key={c.id} className={`check ${acks.includes(c.id) ? 'on' : ''}`}><input type="checkbox" checked={acks.includes(c.id)} onChange={() => setAcks(acks.includes(c.id) ? acks.filter((x) => x !== c.id) : [...acks, c.id])} /><span><b>{c.title}</b><span className="small">{c.text}</span></span></label>))}</section>}
       </div>
       <div className="sticky"><div className="sticky-sum"><span className="tiny muted">Saldo setelah order</span><b className="num">{rp(side === 'Beli' ? db.cash - f.total : db.cash + (set.instant ? f.total : 0))}</b></div>
-        <button className="cta" disabled={!can} onClick={() => { act({ type: 'ORDER', assetId: a.id, side, qty }); setDone({ id: 'new', at: '', kind: side, assetId: a.id, qty, price, amount: gross, fee: f.fee, status: set.instant ? 'Berhasil' : 'Diproses' }); }}>
+        <button className="cta" disabled={!can} onClick={() => { act({ type: 'ORDER', assetId: a.id, side, qty, acks }); setDone({ id: 'new', at: '', kind: side, assetId: a.id, qty, price, amount: gross, fee: f.fee, status: set.instant ? 'Berhasil' : 'Diproses' }); }}>
           {!minOk ? (byLot ? 'Minimal 1 lot' : side === 'Beli' ? `Minimal ${rpc(a.min)}` : 'Isi jumlah') : tooMuch ? (side === 'Beli' ? 'Saldo tidak cukup' : 'Melebihi kepemilikan') : !allAck ? `Centang ${checks.length - acks.filter((x) => checks.some((c) => c.id === x)).length} konfirmasi` : `${side} ${rpc(f.total)}`}</button></div>
     </Shell>
   );

@@ -1,11 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useReducer, useState, type ReactNode } from 'react';
 import { seed, type Db, type Plan, type Profile } from './data';
-import { asset, fees, nowStamp, unitValue } from './logic';
+import { asset, fees, nowStamp, riskChecks, unitValue } from './logic';
 
 const KEY = 'tumbuh-demo-v1';
 export type Action =
   | { type: 'ONBOARD'; name: string; profile: Profile }
-  | { type: 'ORDER'; assetId: string; side: 'Beli' | 'Jual'; qty: number }
+  | { type: 'ORDER'; assetId: string; side: 'Beli' | 'Jual'; qty: number; acks?: string[] }
   | { type: 'FAIL_ORDER'; assetId: string; amount: number; note: string }
   | { type: 'SETTLE' }
   | { type: 'TOP_UP'; amount: number }
@@ -28,6 +28,12 @@ export function reducer(db: Db, a: Action): Db {
       const f = fees(as, a.side, gross);
       const pending = as.cls === 'Reksa dana';
       const h = db.holdings.find((x) => x.assetId === a.assetId);
+      if (!(a.qty > 0)) return db;
+      // BR-06: no buy without enough cash. BR-07: no sell above what is held. Nothing is taken from a refused order.
+      if (a.side === 'Beli' && f.total > db.cash) return db;
+      if (a.side === 'Jual' && a.qty > (h?.qty ?? 0) + 1e-9) return db;
+      // BR-05: every risk check on a buy must be acknowledged before the order goes through.
+      if (riskChecks(db, as, a.side, gross).some((c) => !a.acks?.includes(c.id))) return db;
       let holdings = db.holdings;
       if (a.side === 'Beli' && !pending) holdings = h ? db.holdings.map((x) => (x.assetId === a.assetId ? { ...x, qty: x.qty + a.qty, avg: (x.qty * x.avg + a.qty * price) / (x.qty + a.qty) } : x)) : [...db.holdings, { assetId: a.assetId, qty: a.qty, avg: price }];
       if (a.side === 'Jual') holdings = db.holdings.map((x) => (x.assetId === a.assetId ? { ...x, qty: x.qty - a.qty } : x)).filter((x) => x.qty > 1e-9);
